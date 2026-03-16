@@ -1,0 +1,112 @@
+/* ── Shadow Board Card ────────────────────────────────────────────────────── */
+.shadow-board {
+  display: flex;
+  flex-direction: column;
+  background: rgba(10, 12, 18, 0.95);
+  border: 1px solid rgba(60, 180, 255, 0.3);
+  border-top: 3px solid rgba(60, 180, 255, 0.7);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(255, 255, 255, 0.03),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: opacity 0.45s ease, filter 0.45s ease, border-color 0.3s ease, border-top-color 0.3s ease;
+  width: fit-content;
+}
+
+.shadow-board--dead {
+  border-top-color: rgba(255, 60, 60, 0.6);
+  border-color: rgba(255, 60, 60, 0.25);
+  opacity: 0.4;
+  filter: grayscale(0.75);
+  animation: sb-die 0.4s ease forwards;
+}
+
+@keyframes sb-die {
+  0%   { opacity: 1; filter: grayscale(0) brightness(1.4); transform: scale(1.02); }
+  50%  { filter: grayscale(0.2) brightness(0.7); }
+  100% { opacity: 0.4; filter: grayscale(0.75); transform: scale(1); }
+}
+
+/* ── Nameplate ────────────────────────────────────────────────────────────── */
+.shadow-board__nameplate {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 7px 4px;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.shadow-board__status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: #4ade80;
+  box-shadow: 0 0 6px #4ade80aa;
+  animation: dot-pulse 2.2s ease-in-out infinite;
+}
+
+.shadow-board__status-dot--dead {
+  background: #ff4444;
+  box-shadow: 0 0 4px #ff444466;
+  animation: none;
+}
+
+@keyframes dot-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.45; transform: scale(0.8); }
+}
+
+.shadow-board__username {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: rgba(210, 230, 255, 0.95);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 74px;
+  flex: 1;
+  text-transform: uppercase;
+}
+
+.shadow-board__skull {
+  font-size: 0.72rem;
+  flex-shrink: 0;
+  filter: grayscale(0.3);
+}
+
+/* ── Grid ─────────────────────────────────────────────────────────────────── */
+.shadow-board__grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 5px;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.shadow-board__row {
+  display: flex;
+  gap: 1px;
+}
+
+.shadow-board__cell {
+  width: 8px;
+  height: 8px;
+  border-radius: 1px;
+  border: 1px solid transparent;
+  flex-shrink: 0;
+}
+
+.shadow-board__cell:not(.shadow-board__cell--filled) {
+  background: rgba(255, 255, 255, 0.035);
+  border-color: rgba(255, 255, 255, 0.04);
+}
+
+.shadow-board__cell--filled {
+  border-radius: 1.5px;
+  /* background-color and box-shadow are set inline */
+}

@@ -1,0 +1,25 @@
+export type IPieceShape = number[][];
+
+export enum TetrominoType {
+  I = 'I',
+  O = 'O',
+  T = 'T',
+  S = 'S',
+  Z = 'Z',
+  J = 'J',
+  L = 'L',
+}
+
+export enum CellType {
+  EMPTY = 0,
+  FILLED = 1,
+  GHOST = 2,
+  INDESTRUCTIBLE = 3,
+}
+
+export interface IPiece {
+  type: TetrominoType;
+  shape: IPieceShape;
+  color: string;
+  position: { x: number; y: number };
+}
